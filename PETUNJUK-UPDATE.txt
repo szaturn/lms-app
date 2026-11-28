@@ -1,15 +1,15 @@
-PAKET UPDATE EduPlatform (Tahap 4 -> Tahap 5: role Kurikulum & Kepala Sekolah)
+PAKET UPDATE EduPlatform: Landing Page SMK Citra Negara
 
 CARA PAKAI
-1. Hentikan server (Ctrl+C di terminal npm run dev).
-2. Ekstrak zip ini LANGSUNG di folder project Anda (folder yang berisi package.json),
-   lalu pilih "Replace / Timpa semua file" jika ditanya.
-   .env.local dan node_modules tidak disentuh, dan tidak ada file yang perlu dihapus.
-3. Jalankan:  npm run dev
-   (npm install tidak diperlukan, tidak ada library baru.)
+1. Hentikan server (Ctrl+C).
+2. Ekstrak zip ini LANGSUNG di folder project Anda (yang berisi package.json),
+   pilih "Replace / Timpa semua file".
+3. Jalankan: npm run dev  (tidak perlu npm install), lalu buka http://localhost:3000
 
-CATATAN
-- Paket ini mengasumsikan project Anda sudah memakai Tahap 4 (role Guru + Siswa).
-  Jika project Anda masih di Tahap 2 atau 3, pakai lms-sekolah-update-guru-siswa.zip
-  terlebih dahulu, lalu paket ini.
-- Setelah selesai, file PETUNJUK-UPDATE.txt ini boleh dihapus.
+MENGEDIT ISI
+- Teks, kontak, jurusan, FAQ : src/lib/landing.js  (data kontak saat ini adalah CONTOH)
+- Nama sekolah/tagline/tahun ajaran: .env.local  ->  NEXT_PUBLIC_SCHOOL_NAME, NEXT_PUBLIC_TAGLINE, NEXT_PUBLIC_TAHUN_AJARAN
+  (jika .env.local sudah berisi NEXT_PUBLIC_SCHOOL_NAME lama, ubah atau hapus barisnya)
+- Logo: ganti file public/logo.png ;  ikon tab browser: src/app/icon.png
+
+Setelah selesai, file ini boleh dihapus.

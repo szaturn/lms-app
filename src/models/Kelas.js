@@ -2,9 +2,9 @@ import mongoose from "mongoose";
 
 const KelasSchema = new mongoose.Schema(
   {
-    nama: { type: String, required: true, unique: true, trim: true }, // contoh: "X IPA 1"
+    nama: { type: String, required: true, unique: true, trim: true }, // contoh: "X PPLG 1"
     tingkat: { type: String, enum: ["X", "XI", "XII"], required: true },
-    jurusan: { type: String, required: true, trim: true }, // IPA / IPS
+    jurusan: { type: String, required: true, trim: true }, // PPLG, MPLB, TJKT, DKV, BDR, PERHOTELAN
     waliKelas: { type: String, trim: true, default: "" },
     ruangan: { type: String, trim: true, default: "" },
     kapasitas: { type: Number, min: 1, default: 36 },

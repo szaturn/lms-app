@@ -70,7 +70,7 @@ export default function GuruModal({ guru, onClose, onSaved }) {
           </Field>
         </div>
         <Field label="Jabatan">
-          <input className="input" placeholder="cth. Wali Kelas XI IPA 1 / Guru Mata Pelajaran" value={f.jabatan} onChange={set("jabatan")} />
+          <input className="input" placeholder="cth. Wali Kelas XI PPLG 1 / Guru Mata Pelajaran" value={f.jabatan} onChange={set("jabatan")} />
         </Field>
         <Field label="Pendidikan Terakhir">
           <input className="input" placeholder="cth. S2 Pendidikan Matematika" value={f.pendidikan} onChange={set("pendidikan")} />

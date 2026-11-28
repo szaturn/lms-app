@@ -9,7 +9,8 @@ module.exports = {
         night: "#1a1030",
         plum: "#3d2b66",
         canvas: "#f5f3ff",
-        sand: "#ede6d8",
+        sand: "#ede6d8", // tombol Batal, chip, tombol ikon
+        field: "#e9e6f5", // kolom isian/jawaban di semua role (ganti hex ini untuk mengubah warnanya)
         ember: "#d9772b",
       },
       fontFamily: {

@@ -8,6 +8,7 @@ import User from "@/models/User";
 import Kelas from "@/models/Kelas";
 import Mapel from "@/models/Mapel";
 import DistribusiChart from "@/components/DistribusiChart";
+import { warnaJurusan, urutJurusan } from "@/lib/jurusan";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +42,7 @@ export default async function AdminHome() {
 
   // distribusi siswa per tingkat & jurusan
   const countMap = Object.fromEntries(sebaran.map((s) => [String(s._id), s.n]));
-  const dist = ["X", "XI", "XII"].map((t) => ({ label: `Kelas ${t}`, ipa: 0, ips: 0 }));
+  const dist = ["X", "XI", "XII"].map((t) => ({ label: `Kelas ${t}`, nilai: {} }));
   const idx = { X: 0, XI: 1, XII: 2 };
   const kelasPerTingkat = { X: 0, XI: 0, XII: 0 };
   let kelasTerisi = 0;
@@ -51,9 +52,11 @@ export default async function AdminHome() {
     kelasPerTingkat[k.tingkat]++;
     const d = dist[idx[k.tingkat]];
     if (!d) continue;
-    if (k.jurusan === "IPA") d.ipa += n;
-    else if (k.jurusan === "IPS") d.ips += n;
+    d.nilai[k.jurusan] = (d.nilai[k.jurusan] || 0) + n;
   }
+  const series = [...new Set(kelasList.map((k) => k.jurusan))]
+    .sort(urutJurusan)
+    .map((nama) => ({ nama, warna: warnaJurusan(nama).solid }));
 
   // ringkasan mapel
   const kat = { Wajib: 0, Peminatan: 0, Mulok: 0 };
@@ -122,7 +125,7 @@ export default async function AdminHome() {
             <h3 className="text-lg font-bold">Distribusi Siswa per Tingkat</h3>
             <span className="font-mono text-xs text-slate-400">Siswa aktif</span>
           </div>
-          <DistribusiChart data={dist} />
+          <DistribusiChart data={dist} series={series} />
         </div>
 
         <div className="card p-7">

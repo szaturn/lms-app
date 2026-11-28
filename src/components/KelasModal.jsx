@@ -2,14 +2,13 @@
 import { useState } from "react";
 import { api } from "@/lib/client";
 import { Modal, Field, ErrorBox, ModalActions } from "./ui";
-
-const JURUSAN = ["IPA", "IPS"];
+import { JURUSAN } from "@/lib/jurusan";
 
 export default function KelasModal({ kelas, onClose, onSaved }) {
   const editing = !!kelas;
   const [f, setF] = useState({
     tingkat: kelas?.tingkat || "X",
-    jurusan: kelas?.jurusan || "IPA",
+    jurusan: kelas?.jurusan || JURUSAN[0],
     nama: kelas?.nama || "",
     waliKelas: kelas?.waliKelas || "",
     ruangan: kelas?.ruangan || "",
@@ -53,7 +52,7 @@ export default function KelasModal({ kelas, onClose, onSaved }) {
           </Field>
         </div>
         <Field label="Nama Kelas">
-          <input className="input" placeholder="cth. X IPA 1" value={f.nama} onChange={set("nama")} required />
+          <input className="input" placeholder="cth. X PPLG 1" value={f.nama} onChange={set("nama")} required />
         </Field>
         <Field label="Wali Kelas">
           <input className="input" placeholder="Nama lengkap + gelar" value={f.waliKelas} onChange={set("waliKelas")} />

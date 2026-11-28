@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { X } from "lucide-react";
+import { warnaJurusan } from "@/lib/jurusan";
 
 export function Modal({ title, onClose, children }) {
   useEffect(() => {
@@ -82,9 +83,12 @@ export function Pills({ items, value, onChange }) {
 }
 
 export function JurusanChip({ jurusan }) {
-  const style =
-    jurusan === "IPA" ? "bg-[#e3e7fb] text-[#4a58d6]" : jurusan === "IPS" ? "bg-[#fde9d2] text-[#c5701b]" : "bg-slate-100 text-slate-600";
-  return <span className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold ${style}`}>{jurusan}</span>;
+  const w = warnaJurusan(jurusan);
+  return (
+    <span className="rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold" style={{ backgroundColor: w.bg, color: w.fg }}>
+      {jurusan}
+    </span>
+  );
 }
 
 export function StatusBadge({ aktif }) {
