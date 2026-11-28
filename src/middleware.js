@@ -7,6 +7,8 @@ export default withAuth(
     const path = req.nextUrl.pathname;
     if (path.startsWith("/admin") && role !== "admin") return NextResponse.redirect(new URL("/dashboard", req.url));
     if (path.startsWith("/guru") && role !== "guru") return NextResponse.redirect(new URL("/dashboard", req.url));
+    if (path.startsWith("/siswa") && role !== "siswa") return NextResponse.redirect(new URL("/dashboard", req.url));
+    if (path.startsWith("/pimpinan") && !["kurikulum", "kepsek"].includes(role)) return NextResponse.redirect(new URL("/dashboard", req.url));
   },
   {
     pages: { signIn: "/login" },
@@ -14,4 +16,4 @@ export default withAuth(
   }
 );
 
-export const config = { matcher: ["/admin/:path*", "/guru/:path*", "/dashboard/:path*"] };
+export const config = { matcher: ["/admin/:path*", "/guru/:path*", "/siswa/:path*", "/pimpinan/:path*", "/dashboard/:path*"] };

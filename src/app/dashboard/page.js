@@ -3,13 +3,15 @@ import { redirect } from "next/navigation";
 import { authOptions } from "@/lib/auth";
 import LogoutButton from "@/components/LogoutButton";
 
-const LABEL = { siswa: "Siswa", kurikulum: "Kurikulum", kepsek: "Kepala Sekolah" };
+const LABEL = { kurikulum: "Kurikulum", kepsek: "Kepala Sekolah" };
 
 export default async function DashboardPage() {
   const session = await getServerSession(authOptions);
   if (!session) redirect("/login");
   if (session.user.role === "admin") redirect("/admin");
   if (session.user.role === "guru") redirect("/guru");
+  if (session.user.role === "siswa") redirect("/siswa");
+  if (["kurikulum", "kepsek"].includes(session.user.role)) redirect("/pimpinan");
 
   // Placeholder: dashboard guru/siswa/kurikulum/kepsek akan dibuat di tahap berikutnya
   return (

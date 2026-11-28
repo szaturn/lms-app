@@ -1,0 +1,15 @@
+PAKET UPDATE EduPlatform (Tahap 4 -> Tahap 5: role Kurikulum & Kepala Sekolah)
+
+CARA PAKAI
+1. Hentikan server (Ctrl+C di terminal npm run dev).
+2. Ekstrak zip ini LANGSUNG di folder project Anda (folder yang berisi package.json),
+   lalu pilih "Replace / Timpa semua file" jika ditanya.
+   .env.local dan node_modules tidak disentuh, dan tidak ada file yang perlu dihapus.
+3. Jalankan:  npm run dev
+   (npm install tidak diperlukan, tidak ada library baru.)
+
+CATATAN
+- Paket ini mengasumsikan project Anda sudah memakai Tahap 4 (role Guru + Siswa).
+  Jika project Anda masih di Tahap 2 atau 3, pakai lms-sekolah-update-guru-siswa.zip
+  terlebih dahulu, lalu paket ini.
+- Setelah selesai, file PETUNJUK-UPDATE.txt ini boleh dihapus.

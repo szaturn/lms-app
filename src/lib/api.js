@@ -28,3 +28,5 @@ function makeRoute(roles) {
 
 export const adminRoute = makeRoute(["admin"]);
 export const guruRoute = makeRoute(["guru"]);
+export const siswaRoute = makeRoute(["siswa"]);
+export const pimpinanRoute = makeRoute(["kurikulum", "kepsek"]); // hanya-baca

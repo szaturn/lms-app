@@ -82,11 +82,12 @@ export default function AsesmenHasil({ id }) {
                     <td className="td">{s.kelas?.nama}</td>
                     <td className="td">
                       {!s.attempt ? <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">Belum</span>
+                        : !s.attempt.selesaiAt ? <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">Mengerjakan</span>
                         : s.attempt.dinilai ? <span className="rounded-full bg-[#d9f2df] px-3 py-1 text-xs font-semibold text-[#2f8f4e]">Dinilai</span>
                         : <span className="rounded-full bg-[#fde9d2] px-3 py-1 text-xs font-semibold text-[#c5701b]">Selesai</span>}
                     </td>
                     <td className="td font-bold">{s.attempt?.nilai ?? "-"}</td>
-                    <td className="td">{s.attempt && <button className="text-sm font-medium text-brand hover:underline" onClick={() => buka(s)}>{open === s._id ? "Tutup" : "Periksa"}</button>}</td>
+                    <td className="td">{s.attempt?.selesaiAt && <button className="text-sm font-medium text-brand hover:underline" onClick={() => buka(s)}>{open === s._id ? "Tutup" : "Periksa"}</button>}</td>
                   </tr>
                   {open === s._id && (
                     <tr>

@@ -2,6 +2,9 @@ import bcrypt from "bcryptjs";
 import User from "@/models/User";
 import Kelas from "@/models/Kelas";
 import Mapel from "@/models/Mapel";
+import Submission from "@/models/Submission";
+import Attempt from "@/models/Attempt";
+import FileDoc from "@/models/FileDoc";
 import { adminRoute, json } from "@/lib/api";
 import { cekKapasitas } from "@/lib/kelas";
 import { pickProfil } from "@/lib/users";
@@ -49,6 +52,11 @@ export const DELETE = adminRoute(async (req, { params }) => {
   if (user.role === "guru") {
     await Kelas.updateMany({}, { $pull: { pengajar: { guru: user._id } } });
     await Mapel.updateMany({ guru: user._id }, { $set: { guru: null } });
+  }
+  if (user.role === "siswa") {
+    await Submission.deleteMany({ siswa: user._id });
+    await Attempt.deleteMany({ siswa: user._id });
+    await FileDoc.deleteMany({ owner: user._id });
   }
   await user.deleteOne();
   return json({ message: "Berhasil dihapus" });

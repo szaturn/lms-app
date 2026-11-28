@@ -1,4 +1,4 @@
-# EduPlatform — LMS Sekolah (Tahap 3: Admin + Guru)
+# EduPlatform — LMS Sekolah (Tahap 5: Admin + Guru + Siswa + Kurikulum/Kepsek)
 
 Stack: Next.js 14 (App Router), MongoDB + Mongoose, NextAuth (credentials), Tailwind CSS, lucide-react.
 
@@ -27,3 +27,14 @@ Guru mengajar kombinasi (kelas, mapel) yang berasal dari:
 ### Catatan teknis
 - File PDF disimpan di MongoDB (koleksi `filedocs`) dan hanya bisa dibuka lewat `/api/files/:id` oleh pihak yang berhak.
 - Model `Submission` dan `Attempt` sudah disiapkan untuk role siswa (tahap berikutnya).
+
+## Siswa (/siswa)
+Beranda, Materi, Tugas & Projek (kumpul lewat upload PDF/tautan), Asesmen (kuis & ujian online dengan timer), Nilai Saya.
+Login = NISN, password awal = NISN.
+
+## Kurikulum & Kepala Sekolah (/pimpinan)
+Akses hanya-baca (hak akses keduanya sama):
+- Beranda: ringkasan aktivitas guru, aktivitas terbaru, guru yang perlu perhatian
+- Guru: aktivitas per guru + detail (tugas, kuis/ujian, materi)
+- Tugas, Ujian & Materi: siapa saja guru yang memberi tugas / membuat ujian / mengunggah materi (filter guru & mapel, unduh CSV)
+- Unduh Nilai: per mata pelajaran + guru (per siswa / kelas / jurusan), plus unduhan massal semua mapel & guru

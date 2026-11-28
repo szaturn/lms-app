@@ -4,21 +4,7 @@ import { Download } from "lucide-react";
 import { api } from "@/lib/client";
 import { Tabs, ErrorBox } from "./ui";
 import { usePenugasan } from "./PenugasanPicker";
-
-// Hindari "formula injection" saat dibuka di Excel
-const aman = (v) => (typeof v === "string" && /^[=+\-@]/.test(v) ? "'" + v : v);
-const csvCell = (v) => `"${String(aman(v ?? "")).replace(/"/g, '""')}"`;
-
-function unduhCsv(nama, header, baris) {
-  const isi = [header, ...baris].map((r) => r.map(csvCell).join(",")).join("\r\n");
-  const blob = new Blob(["\uFEFF" + isi], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = nama;
-  a.click();
-  URL.revokeObjectURL(url);
-}
+import { unduhCsv, slug } from "@/lib/csv";
 
 const fmt = (n) => (n == null ? "-" : n);
 const warna = (n) => (n == null ? "" : n >= 75 ? "text-[#2f8f4e]" : n >= 60 ? "text-[#c5701b]" : "text-red-600");
@@ -56,15 +42,15 @@ export default function NilaiView() {
 
   function unduh() {
     if (!data) return;
-    const slug = mapel.replace(/\W+/g, "_");
+    const slugMapel = slug(mapel);
     if (tab === "siswa")
-      unduhCsv(`nilai_${slug}_siswa.csv`, ["No", "Nama", "NISN", "Kelas", "Jurusan", "Rata Tugas", "Rata Kuis", "Ujian", "Nilai Akhir"],
+      unduhCsv(`nilai_${slugMapel}_siswa.csv`, ["No", "Nama", "NISN", "Kelas", "Jurusan", "Rata Tugas", "Rata Kuis", "Ujian", "Nilai Akhir"],
         data.rows.map((r, i) => [i + 1, r.nama, r.nisn, r.kelas, r.jurusan, r.tugas, r.kuis, r.ujian, r.akhir]));
     else if (tab === "kelas")
-      unduhCsv(`nilai_${slug}_per_kelas.csv`, ["Kelas", "Jurusan", "Jumlah Siswa", "Rata-rata", "Tertinggi", "Terendah"],
+      unduhCsv(`nilai_${slugMapel}_per_kelas.csv`, ["Kelas", "Jurusan", "Jumlah Siswa", "Rata-rata", "Tertinggi", "Terendah"],
         data.perKelas.map((k) => [k.kelas, k.jurusan, k.jumlah, k.rata, k.tertinggi, k.terendah]));
     else
-      unduhCsv(`nilai_${slug}_per_jurusan.csv`, ["Jurusan", "Jumlah Kelas", "Jumlah Siswa", "Rata-rata", "Tertinggi", "Terendah"],
+      unduhCsv(`nilai_${slugMapel}_per_jurusan.csv`, ["Jurusan", "Jumlah Kelas", "Jumlah Siswa", "Rata-rata", "Tertinggi", "Terendah"],
         data.perJurusan.map((j) => [j.jurusan, j.jumlahKelas, j.jumlah, j.rata, j.tertinggi, j.terendah]));
   }
 
