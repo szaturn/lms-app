@@ -1,15 +1,8 @@
-PAKET UPDATE EduPlatform: Landing Page SMK Citra Negara
+PAKET UPDATE EduPlatform: tombol scroll cepat + tambah soal lebih mudah (editor kuis guru)
 
 CARA PAKAI
 1. Hentikan server (Ctrl+C).
-2. Ekstrak zip ini LANGSUNG di folder project Anda (yang berisi package.json),
-   pilih "Replace / Timpa semua file".
-3. Jalankan: npm run dev  (tidak perlu npm install), lalu buka http://localhost:3000
-
-MENGEDIT ISI
-- Teks, kontak, jurusan, FAQ : src/lib/landing.js  (data kontak saat ini adalah CONTOH)
-- Nama sekolah/tagline/tahun ajaran: .env.local  ->  NEXT_PUBLIC_SCHOOL_NAME, NEXT_PUBLIC_TAGLINE, NEXT_PUBLIC_TAHUN_AJARAN
-  (jika .env.local sudah berisi NEXT_PUBLIC_SCHOOL_NAME lama, ubah atau hapus barisnya)
-- Logo: ganti file public/logo.png ;  ikon tab browser: src/app/icon.png
+2. Ekstrak zip ini LANGSUNG di folder project Anda (yang berisi package.json), pilih "Replace / Timpa semua file".
+3. Jalankan: npm run dev  (tidak perlu npm install)
 
 Setelah selesai, file ini boleh dihapus.

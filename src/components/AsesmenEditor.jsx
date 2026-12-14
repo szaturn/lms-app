@@ -7,6 +7,7 @@ import { api } from "@/lib/client";
 import { toLocalInput } from "@/lib/format";
 import { Field, ErrorBox } from "./ui";
 import PenugasanPicker, { usePenugasan } from "./PenugasanPicker";
+import ScrollButtons from "./ScrollButtons";
 
 const soalBaru = (tipe) =>
   tipe === "esai"
@@ -42,6 +43,12 @@ export default function AsesmenEditor({ id }) {
       .catch((e) => { setError(e.message); setLoaded(true); });
   }, [id]);
 
+  // tambah soal lalu gulir otomatis ke soal yang baru dibuat
+  function tambah(tipe) {
+    setSoal((s) => [...s, soalBaru(tipe)]);
+    setTimeout(() => document.getElementById("soal-akhir")?.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
+  }
+
   const upd = (i, patch) => setSoal(soal.map((s, x) => (x === i ? { ...s, ...patch } : s)));
   const updOpsi = (i, j, v) => upd(i, { opsi: soal[i].opsi.map((o, x) => (x === j ? v : o)) });
   const hapusOpsi = (i, j) => {
@@ -73,7 +80,7 @@ export default function AsesmenEditor({ id }) {
   const totalBobot = soal.reduce((a, s) => a + (Number(s.bobot) || 0), 0);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 pb-24">
       <Link href="/guru/asesmen" className="inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline">
         <ArrowLeft size={16} /> Kembali ke daftar asesmen
       </Link>
@@ -114,8 +121,8 @@ export default function AsesmenEditor({ id }) {
           <h2 className="text-lg font-bold">Soal ({soal.length}) <span className="font-mono text-xs font-normal text-slate-400">· total bobot {totalBobot}</span></h2>
           {!terkunci && (
             <div className="flex gap-2">
-              <button type="button" className="btn btn-sand !px-4 !py-2" onClick={() => setSoal([...soal, soalBaru("pilihan_ganda")])}><Plus size={14} /> Pilihan Ganda</button>
-              <button type="button" className="btn btn-sand !px-4 !py-2" onClick={() => setSoal([...soal, soalBaru("esai")])}><Plus size={14} /> Esai</button>
+              <button type="button" className="btn btn-sand !px-4 !py-2" onClick={() => tambah("pilihan_ganda")}><Plus size={14} /> Pilihan Ganda</button>
+              <button type="button" className="btn btn-sand !px-4 !py-2" onClick={() => tambah("esai")}><Plus size={14} /> Esai</button>
             </div>
           )}
         </div>
@@ -128,7 +135,7 @@ export default function AsesmenEditor({ id }) {
         {soal.length === 0 && <div className="card p-8 text-center text-sm text-slate-500">Belum ada soal. Tambahkan soal pilihan ganda atau esai.</div>}
 
         {soal.map((s, i) => (
-          <div key={i} className="card space-y-3 p-6">
+          <div key={i} id={i === soal.length - 1 ? "soal-akhir" : undefined} className="card space-y-3 p-6">
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs font-semibold text-slate-500">
                 SOAL {i + 1} · {s.tipe === "esai" ? "ESAI" : "PILIHAN GANDA"}
@@ -164,12 +171,22 @@ export default function AsesmenEditor({ id }) {
             </div>
           </div>
         ))}
+
+        {!terkunci && soal.length > 0 && (
+          <div className="flex flex-wrap items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-300 p-4">
+            <span className="font-mono text-xs text-slate-400">Tambah soal berikutnya</span>
+            <button type="button" className="btn btn-sand !px-4 !py-2" onClick={() => tambah("pilihan_ganda")}><Plus size={14} /> Pilihan Ganda</button>
+            <button type="button" className="btn btn-sand !px-4 !py-2" onClick={() => tambah("esai")}><Plus size={14} /> Esai</button>
+          </div>
+        )}
       </section>
 
       <div className="flex flex-wrap justify-end gap-3">
         <button className="btn btn-sand" disabled={saving} onClick={() => simpan("draft")}>Simpan sebagai Draft</button>
         <button className="btn btn-dark" disabled={saving} onClick={() => simpan("terbit")}>{saving ? "Menyimpan..." : "Simpan & Terbitkan"}</button>
       </div>
+
+      <ScrollButtons />
     </div>
   );
 }

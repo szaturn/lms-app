@@ -10,14 +10,6 @@ import LandingNav from "./LandingNav";
 
 const IKON = { Code2, Briefcase, Network, Palette, Store, ConciergeBell, GraduationCap, BookOpen, Landmark, UserCog };
 
-const GRADIEN = [
-  "radial-gradient(62% 46% at 18% 56%, #1a1030 0%, rgba(26,16,48,0) 72%)",
-  "radial-gradient(52% 40% at 92% 6%, #a78bfa 0%, rgba(167,139,250,0) 70%)",
-  "radial-gradient(58% 36% at 14% 4%, #e6deff 0%, rgba(230,222,255,0) 70%)",
-  "radial-gradient(70% 38% at 72% 72%, #cfc6ff 0%, rgba(207,198,255,0) 70%)",
-  "linear-gradient(180deg, #6d4cf0 0%, #7c5cfc 55%, #9a82fd 100%)",
-].join(",");
-
 const LINKS = [
   { href: "#tentang", label: "Tentang" },
   { href: "#jurusan", label: "Jurusan" },
@@ -52,7 +44,7 @@ export default function Landing({ stats, sudahLogin }) {
               <Shield size={13} /> Portal LMS {SCHOOL.nama}
             </span>
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl">
-              <span className="bg-gradient-to-r from-plum via-brand to-[#a78bfa] bg-clip-text text-transparent">{SCHOOL.tagline}</span>
+              <span className="text-brand">{SCHOOL.tagline}</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">
               Belajar, mengajar, dan memantau perkembangan sekolah dalam satu tempat. Materi, tugas, kuis, dan nilai kini terhubung untuk siswa, guru, dan pimpinan sekolah.
@@ -66,7 +58,7 @@ export default function Landing({ stats, sudahLogin }) {
           </div>
 
           <div className="relative mx-auto w-full max-w-md">
-            <div className="relative aspect-square overflow-hidden rounded-[32px] shadow-[0_30px_80px_rgba(124,92,252,0.3)]" style={{ background: GRADIEN }}>
+            <div className="relative aspect-square overflow-hidden rounded-[32px] bg-brand shadow-[0_30px_80px_rgba(124,92,252,0.3)]">
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="flex h-[68%] w-[68%] items-center justify-center rounded-full bg-white p-5 shadow-2xl">
                   <img src="/logo.png" alt={`Logo ${SCHOOL.nama}`} className="h-full w-full object-contain" />
@@ -186,8 +178,7 @@ export default function Landing({ stats, sudahLogin }) {
 
       {/* CTA */}
       <section className="px-5">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[28px] p-10 text-center text-white sm:p-14" style={{ background: GRADIEN }}>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-plum/70 to-transparent" />
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[28px] bg-night p-10 text-center text-white sm:p-14">
           <div className="relative">
             <h2 className="text-3xl font-bold sm:text-4xl">Siap mulai belajar?</h2>
             <p className="mx-auto mt-3 max-w-xl text-white/85">Masuk dengan akun dari sekolah dan lanjutkan aktivitas belajar Anda.</p>

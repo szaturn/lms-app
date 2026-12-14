@@ -15,14 +15,6 @@ const PERAN = [
   { k: "admin", label: "Admin", id: "Username", ph: "Masukkan username", icon: UserCog },
 ];
 
-const GRADIEN = [
-  "radial-gradient(62% 46% at 18% 56%, #1a1030 0%, rgba(26,16,48,0) 72%)",
-  "radial-gradient(52% 40% at 92% 6%, #a78bfa 0%, rgba(167,139,250,0) 70%)",
-  "radial-gradient(58% 36% at 14% 4%, #e6deff 0%, rgba(230,222,255,0) 70%)",
-  "radial-gradient(70% 38% at 72% 72%, #cfc6ff 0%, rgba(207,198,255,0) 70%)",
-  "linear-gradient(180deg, #6d4cf0 0%, #7c5cfc 55%, #9a82fd 100%)",
-].join(",");
-
 export default function LoginForm() {
   const router = useRouter();
   const [peran, setPeran] = useState("siswa");
@@ -53,14 +45,13 @@ export default function LoginForm() {
     router.refresh();
   }
 
-  const isian = "w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-night outline-none placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/25";
+  const isian = "w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-night outline-none placeholder:text-slate-400 focus:border-plum focus:ring-2 focus:ring-plum/25";
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-canvas p-4 sm:p-8">
-      <div className="grid w-full max-w-5xl overflow-hidden rounded-[28px] bg-white p-3 shadow-[0_24px_70px_rgba(124,92,252,0.22)] lg:grid-cols-2">
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-[28px] bg-white p-3 shadow-[0_24px_70px_rgba(61,43,102,0.28)] lg:grid-cols-2">
         {/* Panel kiri (gradien) */}
-        <section className="relative hidden min-h-[560px] flex-col justify-between overflow-hidden rounded-[22px] p-8 text-white lg:flex" style={{ background: GRADIEN }}>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-plum/80 to-transparent" />
+        <section className="relative hidden min-h-[560px] flex-col justify-between overflow-hidden rounded-[22px] bg-plum p-8 text-white lg:flex">
           <div className="relative flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 backdrop-blur"><Shield size={22} /></span>
             <span className="text-lg font-bold">{SCHOOL.app}</span>
@@ -75,7 +66,7 @@ export default function LoginForm() {
         {/* Form */}
         <section className="flex items-center justify-center px-5 py-10 sm:px-10">
           <form onSubmit={onSubmit} className="w-full max-w-sm">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-white lg:bg-transparent lg:text-brand"><Shield size={26} /></span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-plum text-white lg:bg-transparent lg:text-plum"><Shield size={26} /></span>
             <h1 className="mt-3 text-3xl font-bold tracking-tight">Masuk ke akun Anda</h1>
             <p className="mt-2 text-sm leading-relaxed text-slate-500">
               Akses materi, tugas, asesmen, dan nilai kapan saja, dari mana saja, dalam satu tempat.
@@ -110,7 +101,7 @@ export default function LoginForm() {
               </button>
             </div>
 
-            <button className="mt-6 w-full rounded-lg bg-brand py-3 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(124,92,252,0.35)] transition hover:bg-brand-dark disabled:opacity-60" disabled={loading}>
+            <button className="mt-6 w-full rounded-lg bg-plum py-3 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(61,43,102,0.35)] transition hover:bg-night disabled:opacity-60" disabled={loading}>
               {loading ? "Memproses..." : "Masuk"}
             </button>
 
@@ -119,7 +110,7 @@ export default function LoginForm() {
             </div>
             <p className="text-center text-sm text-slate-500">
               Belum punya akun atau lupa password?{" "}
-              <span className="font-semibold text-brand">Hubungi admin sekolah</span>
+              <span className="font-semibold text-plum">Hubungi admin sekolah</span>
             </p>
           </form>
         </section>
